@@ -19,5 +19,6 @@ export async function POST(req: NextRequest) {
   audit({ id: user.id, role: user.role }, 'auth.login', 'user', user.id);
   // توجيه حسب الدور
   const home = user.role === 'teacher' ? '/teacher' : user.role === 'student' ? '/student' : user.role === 'parent' ? '/parent' : '/staff';
-  return json({ ok: true, redirect: home, name: user.name, role: user.role, roleLabel: ROLE_LABEL[user.role] });
+  // الرمز يعيد للعميل فقط ليُستخدم في مسار الاستبدال إذا حجب المتصفح كوكيز المعاينة (iframe)
+  return json({ ok: true, redirect: home, name: user.name, role: user.role, roleLabel: ROLE_LABEL[user.role], token });
 }

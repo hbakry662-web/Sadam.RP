@@ -71,7 +71,12 @@ export function createSession(userId: number): string {
 
 export async function setSessionCookie(token: string) {
   const store = await cookies();
-  store.set(SESSION_COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: SESSION_DAYS * 86400, path: '/' });
+  if (process.env.NODE_ENV === 'production') {
+    // SameSite=None + Partitioned (CHIPS): يجعل الجلسة تعمل داخل iframe المعاينة (سياق طرف ثالث) عبر https
+    store.set(SESSION_COOKIE, token, { httpOnly: true, sameSite: 'none', secure: true, partitioned: true, maxAge: SESSION_DAYS * 86400, path: '/' });
+  } else {
+    store.set(SESSION_COOKIE, token, { httpOnly: true, sameSite: 'lax', maxAge: SESSION_DAYS * 86400, path: '/' });
+  }
 }
 export async function clearSessionCookie() {
   const store = await cookies();
