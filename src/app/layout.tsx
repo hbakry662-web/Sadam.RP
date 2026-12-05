@@ -7,6 +7,7 @@ import '@fontsource/amiri/400.css';
 import '@fontsource/amiri/700.css';
 import './globals.css';
 import { ToastProvider } from '@/components/toast';
+import { TokenBridge } from '@/components/token-bridge';
 
 export const metadata: Metadata = {
   title: { default: 'جيل القرآن — Jeel Al-Quran', template: '%s | جيل القرآن' },
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans">
         <ToastProvider>{children}</ToastProvider>
+        <TokenBridge />
       </body>
     </html>
   );

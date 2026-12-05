@@ -25,7 +25,8 @@ export function AppShell({ user, nav, unread, children }: { user: ShellUser; nav
   const logout = async () => {
     if (await confirm({ title: 'تسجيل الخروج؟', message: 'سيتم إنهاء جلستك الحالية.', danger: true, confirmText: 'خروج' })) {
       await fetch('/api/auth/logout', { method: 'POST' });
-      router.push('/login');
+      try { sessionStorage.removeItem('jeel_t'); localStorage.removeItem('jeel_t'); } catch {}
+      window.location.assign('/login');
       router.refresh();
     }
   };

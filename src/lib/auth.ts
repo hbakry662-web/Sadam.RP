@@ -1,5 +1,5 @@
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { get, run, query } from './db';
 import type { Role } from './rbac';
 
@@ -29,7 +29,11 @@ export type SessionUser = {
 
 export async function currentUser(): Promise<SessionUser | null> {
   const store = await cookies();
-  const token = store.get(SESSION_COOKIE)?.value;
+  let token = store.get(SESSION_COOKIE)?.value;
+  if (!token) {
+    // وضع بديل داخل iframes المعاينة التي تحجب الكوكيز: ترويسة x-session-token (APIs)
+    try { token = (await headers()).get('x-session-token') ?? undefined; } catch { /* غير متاح في هذا السياق */ }
+  }
   if (!token) return null;
   return userByToken(token);
 }
