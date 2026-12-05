@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #145C43;
+  --brand-2: #247A5A;
+  --gold: #D5B46A;
+}
+html { scroll-behavior: smooth; }
+body { @apply bg-ink-50 text-ink-900 antialiased; }
+.dark body { @apply bg-ink-900 text-ink-100; }
+::selection { background: rgba(20,92,67,.18); }
+*:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; border-radius: 6px; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { @apply bg-ink-300 dark:bg-ink-700 rounded-full; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .card { @apply bg-surface dark:bg-ink-800 rounded-2xl shadow-soft border border-ink-100 dark:border-ink-700; }
+  .card-pad { @apply p-5 md:p-6; }
+  .card-title { @apply text-lg font-bold text-ink-900 dark:text-ink-50; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed select-none; }
+  .btn-primary { @apply btn bg-brand-700 text-white hover:bg-brand-600 active:scale-[.98] shadow-pop; }
+  .btn-secondary { @apply btn bg-brand-100 text-brand-800 hover:bg-brand-200 dark:bg-brand-900/50 dark:text-brand-100 dark:hover:bg-brand-800; }
+  .btn-gold { @apply btn bg-gold-500 text-ink-900 hover:bg-gold-400; }
+  .btn-outline { @apply btn border border-ink-200 dark:border-ink-600 text-ink-700 dark:text-ink-200 bg-surface dark:bg-ink-800 hover:bg-ink-100 dark:hover:bg-ink-700; }
+  .btn-danger { @apply btn bg-danger-500 text-white hover:bg-danger-600; }
+  .btn-ghost { @apply btn text-ink-600 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-700; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+  .btn-icon { @apply inline-flex items-center justify-center h-9 w-9 rounded-lg text-ink-500 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-700 transition; }
+
+  .input { @apply w-full rounded-xl border border-ink-200 dark:border-ink-600 bg-surface dark:bg-ink-800 px-3.5 py-2.5 text-sm text-ink-900 dark:text-ink-100 placeholder:text-ink-400 transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none; }
+  .label { @apply block text-sm font-semibold text-ink-700 dark:text-ink-200 mb-1.5; }
+  .select { @apply input appearance-none bg-no-repeat; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239BA398' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: left 0.75rem center; padding-left: 2.25rem; }
+
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .badge-green { @apply badge bg-ok-50 text-ok-600 dark:bg-ok-500/15 dark:text-ok-500; }
+  .badge-red { @apply badge bg-danger-50 text-danger-600 dark:bg-danger-500/15 dark:text-danger-500; }
+  .badge-blue { @apply badge bg-info-50 text-info-600 dark:bg-info-500/15 dark:text-info-500; }
+  .badge-gold { @apply badge bg-gold-500/15 text-gold-700 dark:text-gold-400; }
+  .badge-gray { @apply badge bg-ink-100 text-ink-600 dark:bg-ink-700 dark:text-ink-200; }
+
+  .th { @apply px-4 py-3 text-right text-xs font-bold text-ink-500 dark:text-ink-300 whitespace-nowrap; }
+  .td { @apply px-4 py-3 text-sm text-ink-800 dark:text-ink-100; }
+  .table-row { @apply border-t border-ink-100 dark:border-ink-700 hover:bg-ink-50/70 dark:hover:bg-ink-700/40 transition; }
+
+  .nav-item { @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-600 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-700/70 transition-all; }
+  .nav-item-active { @apply bg-brand-700 text-white shadow-pop hover:bg-brand-700; }
+  .stat-card { @apply card card-pad flex flex-col gap-2; }
+
+  .section-title { @apply text-base font-bold text-ink-900 dark:text-ink-50 flex items-center gap-2; }
+
+  .skeleton { @apply animate-pulse bg-ink-100 dark:bg-ink-700 rounded-xl; }
+
+  .ayah-text { @apply font-quran text-2xl leading-[2.2] text-ink-900 dark:text-ink-50; }
+}
+
+.fade-in { animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: none; } }
+.modal-pop { animation: modalPop .18s ease; }
+@keyframes modalPop { from { opacity: 0; transform: scale(.97);} to { opacity: 1; transform: scale(1);} }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+}

@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+storage/uploads/*
+!storage/uploads/.gitkeep
+.DS_Store
